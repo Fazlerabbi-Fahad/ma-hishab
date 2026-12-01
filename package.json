@@ -1,0 +1,17 @@
+{
+  "name": "ma-hisab",
+  "version": "1.0.0",
+  "description": "টাকার হিসাব — simple Bengali money ledger with voice input",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "mongodb": "^6.9.0"
+  }
+}

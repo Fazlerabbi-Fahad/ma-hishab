@@ -1,0 +1,35 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+// Server link baked into the APK. Pass it with:  gradle assembleDebug -PserverUrl=https://your-app.onrender.com
+// If empty, the app asks for the link the first time it opens.
+def serverUrl = (project.findProperty('serverUrl') ?: '').toString().trim()
+
+android {
+    namespace 'com.fahad.mahisab'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.fahad.mahisab"
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "DEFAULT_URL", "\"${serverUrl}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}

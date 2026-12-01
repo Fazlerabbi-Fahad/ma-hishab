@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="theme-color" content="#1b7f5a" />
+  <title>টাকার হিসাব</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>টাকার হিসাব</h1>
+    <div class="total">মোট দেওয়া: <strong id="total">৳ ০</strong></div>
+  </header>
+
+  <main>
+    <p id="status" class="status"></p>
+    <ul id="list" class="list"></ul>
+    <p id="empty" class="empty" hidden>এখনো কিছু যোগ করা হয়নি।<br />নিচের সবুজ বোতাম চাপুন।</p>
+  </main>
+
+  <button id="openAdd" class="fab">＋ যোগ করুন</button>
+
+  <!-- Add form -->
+  <div id="sheet" class="sheet" hidden>
+    <form id="form" class="card" autocomplete="off">
+      <h2>নতুন হিসাব</h2>
+
+      <label for="date">তারিখ</label>
+      <div class="field">
+        <input id="date" name="date" type="text" />
+        <button type="button" class="mic" data-target="date" aria-label="তারিখ বলুন">🎤</button>
+      </div>
+
+      <label for="name">কার কাছে টাকা দিয়েছেন</label>
+      <div class="field">
+        <input id="name" name="name" type="text" placeholder="নাম বলুন বা লিখুন" />
+        <button type="button" class="mic" data-target="name" aria-label="নাম বলুন">🎤</button>
+      </div>
+
+      <label for="amount">কত টাকা দিয়েছেন</label>
+      <div class="field">
+        <input id="amount" name="amount" type="text" inputmode="numeric" placeholder="যেমন ৫০০" />
+        <button type="button" class="mic" data-target="amount" aria-label="টাকা বলুন">🎤</button>
+      </div>
+
+      <p id="formMsg" class="formMsg"></p>
+
+      <div class="actions">
+        <button type="button" id="cancel" class="btn ghost">বাতিল</button>
+        <button type="submit" id="save" class="btn primary">যোগ করুন</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
